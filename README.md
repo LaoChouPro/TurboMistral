@@ -45,9 +45,13 @@
 
 ## Overview
 
-Running a **95.2B-parameter Mixture-of-Experts model (Mistral 5 Nano, 6.7B active, 512 routed experts/layer)** at **four simultaneous 256K-token contexts (1,048,576 active tokens)** with **speculative Multi-Token Prediction (MTP)** and **native multimodal vision** usually demands multi-GPU datacenter hardware.
+Run **native MXFP4 Mistral 5 Nano (95B MoE)** on a **single RTX 5070 Ti (16GB VRAM + 64GB RAM)** — with **4,000+ tok/s prefill**, **~100 tok/s output speed**, **4 concurrent 256K sessions (1M active context)**, and **multimodal vision**.
 
-**TurboMistral** pushes a single **16GB NVIDIA RTX 5070 Ti + 64GB DDR4 Linux** machine to its physical ceiling. Built upon the [Basalt](https://github.com/jesdga95/basalt) native CUDA/Blackwell engine, TurboMistral introduces an **elastic VMM KV pool**, **adaptive single/double-buffer prompt staging**, **shared solo decode scratch**, **FP8 MTP KV compression**, **zero-overhead on-demand streaming vision**, and a **production-hardened OpenAI + Anthropic streaming server**—achieving **zero disk spill for all 512/512 experts per layer**, **zero OOM under 971K simultaneous active tokens**, and **4-way concurrent agent throughput**.
+TurboMistral builds on the [Basalt](https://github.com/jesdga95/basalt) Blackwell CUDA engine and removes the VRAM bottlenecks that normally cap 16GB cards at single-slot short context:
+
+- **4 × 256K concurrent slots without OOM** — an elastic CUDA VMM KV pool borrows VRAM from the GPU hot expert cache as contexts grow and returns it as soon as a slot frees up.
+- **All 512/512 experts stay in RAM (0 disk spill)** — on-demand streaming vision holds only `0.07 GiB` in RAM instead of pushing MoE experts onto SSD.
+- **Ready for AI agents out of the box** — full streaming OpenAI (`/v1/chat/completions`, `/v1/responses`) and Anthropic (`/v1/messages`, `/v1/messages/count_tokens`) APIs.
 
 ---
 

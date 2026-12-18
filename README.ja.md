@@ -45,9 +45,13 @@
 
 ## 概要
 
-**95.2B パラメータの Mixture-of-Experts モデル（Mistral 5 Nano、アクティブ 6.7B、各層 512 ルーテッドエキスパート）**を、**4 並列 × 256K コンテキスト（合計 1,048,576 アクティブトークン）**・**MTP 投機的デコード**・**ネイティブマルチモーダル視覚入力**すべて有効な状態で動かすには、通常マルチ GPU のデータセンター級環境が必要になります。
+**単一の RTX 5070 Ti（16GB VRAM + 64GB RAM）**上で**ネイティブ MXFP4 Mistral 5 Nano（95B MoE）**を動かすための最適化ビルドです。**4,000+ tok/s の Prefill**、**約 100 tok/s の出力速度**、**4 並列 × 256K（合計 1M アクティブコンテキスト）**、そして**マルチモーダル視覚入力**を 1 枚の 16GB GPU で両立しています。
 
-**TurboMistral** は、単一の **16GB NVIDIA RTX 5070 Ti + 64GB DDR4 Linux** マシンを物理限界まで引き出します。[Basalt](https://github.com/jesdga95/basalt) ネイティブ CUDA/Blackwell 推論エンジンを基盤とし、**CUDA VMM 弾性 KV プール**・**適応型 2 バッファ / 1 バッファ PromptPath ステージング**・**スロット間共有 `SoloScratch`**・**FP8 MTP KV 圧縮**・**常駐オーバーヘッドゼロのオンデマンド視覚ストリーミング**・**本番強化版 OpenAI + Anthropic デュアルプロトコルサーバー**を実装。結果として、**全 512/512 エキスパートの 100% RAM 常駐（ディスクスワップ 0）**、**同時 971K アクティブトークン下での OOM ゼロ**、および **4 並列 AI エージェントの高速スループット**を実現しています。
+[Basalt](https://github.com/jesdga95/basalt) の Blackwell CUDA エンジンをベースに、16GB GPU でネックになる VRAM の壁を直接取り除きました：
+
+- **4 並列 × 256K でも OOM しない**：弾性 CUDA VMM KV プールが必要な分だけ GPU エキスパートキャッシュから VRAM を借り、会話が終われば即座に返却します。
+- **全 512/512 エキスパートを RAM 常駐（ディスク退避 0）**：視覚エンコーダをオンデマンド読み込みにすることで待機 RAM をわずか `0.07 GiB` に抑えています。
+- **AI エージェントからそのまま利用可能**：OpenAI（`/v1/chat/completions`、`/v1/responses`）と Anthropic（`/v1/messages`、`/v1/messages/count_tokens`）のストリーミング API に標準対応。
 
 ---
 

@@ -45,9 +45,13 @@
 
 ## 项目简介
 
-要在一台机器上同时跑起 **95.2B 参数量混合专家模型（Mistral 5 Nano，激活 6.7B，每层 512 个路由专家）**，并同时支持 **4 路并发 × 256K 上下文（总计 1,048,576 活跃 Token）**、**多 Token 投机解码（MTP）** 以及 **原生多模态图像理解**，传统方案往往需要多卡数据中心服务器。
+在**单张 RTX 5070 Ti（16GB 显存 + 64GB 内存）**上跑**原生 MXFP4 Mistral 5 Nano（95B MoE）**——实测 **4,000+ tok/s 预填充**、**约 100 tok/s 输出速度**、**4 路并发 × 256K（共 1M 活跃上下文）**，同时带**多模态识图**。
 
-**TurboMistral** 将单张 **16GB 消费级 RTX 5070 Ti + 64GB DDR4 内存的 Linux 主机**压榨到了硬件物理极限。项目基于 [Basalt](https://github.com/jesdga95/basalt) 原生 CUDA/Blackwell 推理引擎深度改造，引入了 **CUDA VMM 弹性 KV 内存池**、**自适应双缓冲/单缓冲 Prefill 暂存回退**、**跨槽位共享 `SoloScratch`**、**FP8 MTP 投机缓存压缩**、**零常驻开销的按需流式视觉编码器**，以及 **生产级 OpenAI + Anthropic 双协议流式服务端**——最终在单张 16GB 显卡上实现了 **512/512 专家 100% 内存常驻（零磁盘换出）**、**971K 并发活跃上下文零 OOM** 以及 **满血 4 路并发 Agent 吞吐**。
+TurboMistral 基于 [Basalt](https://github.com/jesdga95/basalt) Blackwell CUDA 引擎，重点打掉了 16GB 显卡跑超大上下文和多并发时的几堵显存墙：
+
+- **4 路 × 256K 并发不爆显存**：用弹性 CUDA VMM KV 池按需向显卡热点专家缓存借显存，对话结束马上归还，单路速度立刻回满。
+- **512/512 专家全留内存（零磁盘换出）**：视觉编码器改为按需流式读取，空闲只占 `0.07 GiB` 内存，不会把 MoE 专家挤到硬盘上。
+- **直接接入各类 AI Agent**：原生提供 OpenAI（`/v1/chat/completions`、`/v1/responses`）与 Anthropic（`/v1/messages`、`/v1/messages/count_tokens`）满血流式接口。
 
 ---
 
