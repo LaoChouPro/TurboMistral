@@ -18,7 +18,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![CUDA 13+](https://img.shields.io/badge/CUDA-13.0%2B-76B900.svg?logo=nvidia&logoColor=white)](CMakeLists.txt)
 [![Architecture](https://img.shields.io/badge/GPU-Blackwell%20sm__120%20%2F%20sm__121-111827.svg)](cmake/target_arch.cmake)
-[![Active Context](https://img.shields.io/badge/活跃上下文-4%20%C3%97%20256K%20%3D%201M-0EA5E9.svg)](#核心架构与极限优化)
+[![4 路并发](https://img.shields.io/badge/4%20%E8%B7%AF%E5%B9%B6%E5%8F%91-4%20%C3%97%20256K%20(1M)-0EA5E9.svg)](#核心架构与极限优化)
 [![Multimodal](https://img.shields.io/badge/多模态视觉-按需流式编码-8B5CF6.svg)](#4-零常驻开销的按需流式多模态视觉)
 [![API](https://img.shields.io/badge/接口协议-OpenAI%20%7C%20Anthropic%20%7C%20Responses-10B981.svg)](#api-调用示例)
 

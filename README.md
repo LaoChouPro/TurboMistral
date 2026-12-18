@@ -18,7 +18,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![CUDA 13+](https://img.shields.io/badge/CUDA-13.0%2B-76B900.svg?logo=nvidia&logoColor=white)](CMakeLists.txt)
 [![Architecture](https://img.shields.io/badge/GPU-Blackwell%20sm__120%20%2F%20sm__121-111827.svg)](cmake/target_arch.cmake)
-[![Active Context](https://img.shields.io/badge/Active%20Context-4%20%C3%97%20256K%20%3D%201M-0EA5E9.svg)](#architecture--key-innovations)
+[![Concurrency](https://img.shields.io/badge/Concurrency-4%20Concurrent%20%C3%97%20256K%20(1M)-0EA5E9.svg)](#architecture--key-innovations)
 [![Multimodal](https://img.shields.io/badge/Vision-On--Demand%20Streaming-8B5CF6.svg)](#4-zero-overhead-streaming-multimodal-vision)
 [![API](https://img.shields.io/badge/API-OpenAI%20%7C%20Anthropic%20%7C%20Responses-10B981.svg)](#api-usage-examples)
 
