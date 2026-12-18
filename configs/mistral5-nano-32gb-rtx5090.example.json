@@ -1,0 +1,30 @@
+{
+  "version": 2,
+  "models": [
+    {
+      "model": "./models/NemoChonk-Nano-95B-A7B-Uncensored-MXFP4-MTP.basalt",
+      "alias": "mistral-5-nano-mxfp4",
+      "gpu": "0",
+      "max-running": 6,
+      "max-context": 262144,
+      "kv": "fp8",
+      "kv-pool": "on",
+      "spec": 4,
+      "expert-cache": "auto",
+      "ram-reserve-mib": 2048,
+      "checkpoint-pool-mib": 512,
+      "conversation-cache-slots": 8,
+      "conversation-cache-mib": 4096,
+      "conversation-cache-min-free-mib": 2048,
+      "conversation-cache-disk-mib": 24576,
+      "conversation-cache-disk-min-tokens": 1024,
+      "conversation-cache-disk-queue-mib": 2048,
+      "conversation-cache-dir": "./kv-cache",
+      "vision": "dynamic"
+    }
+  ],
+  "server": {
+    "host": "127.0.0.1",
+    "port": 8080
+  }
+}

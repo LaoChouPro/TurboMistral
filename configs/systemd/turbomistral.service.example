@@ -1,0 +1,25 @@
+[Unit]
+Description=TurboMistral Inference Server (Mistral 5 Nano 95B MXFP4 4x256K + Vision)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/TurboMistral
+Environment=CUDA_VISIBLE_DEVICES=0
+Environment=PATH=/opt/TurboMistral/.venv/bin:/usr/local/bin:/usr/bin:/bin
+# Allow full page-locking of RAM-resident MoE experts and conversation KV cache
+LimitMEMLOCK=infinity
+ExecStart=/opt/TurboMistral/bin/basalt serve \
+  --config /opt/TurboMistral/configs/mistral5-nano-16gb-1m.json \
+  --api-key-file /opt/TurboMistral/api.key \
+  --health-loading 503 \
+  --max-queue 16 \
+  --queue-timeout 900
+KillMode=control-group
+TimeoutStopSec=45
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target
