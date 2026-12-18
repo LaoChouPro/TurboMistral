@@ -14,6 +14,7 @@
 
 <br/>
 
+[![Based on Basalt](https://img.shields.io/badge/Built%20on-Basalt%20(MIT)-F59E0B.svg)](https://github.com/jesdga95/basalt)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![CUDA 13+](https://img.shields.io/badge/CUDA-13.0%2B-76B900.svg?logo=nvidia&logoColor=white)](CMakeLists.txt)
 [![Architecture](https://img.shields.io/badge/GPU-Blackwell%20sm__120%20%2F%20sm__121-111827.svg)](cmake/target_arch.cmake)
@@ -28,6 +29,17 @@
 🤖 **AI エージェントに自動デプロイを任せる場合**は、[**`YOUR_AGENTS_README_START_AT_HERE.md`**](YOUR_AGENTS_README_START_AT_HERE.md) を最初に読ませてください。事前のハードウェア診断手順、RTX 5070 Ti 以外の構成向け調整指針、実践的な落とし穴と回避策、ソースコード参照マップが網羅されています。
 
 </div>
+
+> [!IMPORTANT]
+> ### 🙏 謝辞とアップストリームに関する明記
+>
+> **TurboMistral はゼロから独自開発されたエンジンではありません。** 本プロジェクトは優れたオープンソース推論エンジン **[Basalt](https://github.com/jesdga95/basalt)**（MIT License、**Jesús Gulfo** 氏およびコントリビューター各位）をベースとした最適化フォークであり、上流の Mistral 5 実験サポート（[PR #3023](https://github.com/jesdga95/basalt/pull/3023)）やコミュニティのカーネル貢献（**James Zhao / Noir-Lime** 氏による融合 MXFP8 Squared-ReLU Prefill カーネルや Top-K スクラッチ再利用など）、さらに Basalt が基盤とする各オープンソースプロジェクト（[Strata](https://github.com/Niko1221/Strata)、[Infernix](https://github.com/Wallawalla47/Infernix)、[NInfer](https://github.com/Neroued/ninfer)、[ggml / llama.cpp](https://github.com/ggml-org/llama.cpp)）の成果の上に成り立っています。
+>
+> **上流 Basalt が提供する基盤:** Blackwell ネイティブ CUDA/PTX 推論ランタイム本体、`.basalt` パック形式、GPU/RAM 階層型 MoE アーキテクチャ、Mistral 5 基本カーネル、およびデュアルプロトコルサーバー基盤。
+>
+> **TurboMistral が上乗せした実装最適化:** 単一 16GB GPU 上で Mistral 5 Nano 95B MXFP4 を **4 並列 × 256K（1M）アクティブコンテキスト + マルチモーダル視覚**で安定動作させるための、弾性 VMM `PooledKv` とホットエキスパート動的貸出/回収、二分探索チャンク幅 + 適応型 2/1 バッファ `PromptPath` ステージング、共有 `SoloScratch` + FP8 MTP KV 圧縮、常駐 RAM 0.07 GiB の 30 層 ViT オンデマンドストリーミング視覚、Prefill 進捗ウォッチドッグ、インライン視覚検出、および OpenAI/Anthropic 互換メタデータ・エラー形式の強化。
+>
+> Basalt の開発者およびコミュニティの皆様に心より敬意を表します。ぜひ上流リポジトリ **[jesdga95/basalt](https://github.com/jesdga95/basalt)** へのスターと応援をお願いします！
 
 ---
 

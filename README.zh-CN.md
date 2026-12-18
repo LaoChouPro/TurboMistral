@@ -14,6 +14,7 @@
 
 <br/>
 
+[![基于 Basalt](https://img.shields.io/badge/Built%20on-Basalt%20(MIT)-F59E0B.svg)](https://github.com/jesdga95/basalt)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![CUDA 13+](https://img.shields.io/badge/CUDA-13.0%2B-76B900.svg?logo=nvidia&logoColor=white)](CMakeLists.txt)
 [![Architecture](https://img.shields.io/badge/GPU-Blackwell%20sm__120%20%2F%20sm__121-111827.svg)](cmake/target_arch.cmake)
@@ -28,6 +29,17 @@
 🤖 **如果你正在让 AI Agent 帮你自动部署？** 请直接让 Agent 阅读 [**`YOUR_AGENTS_README_START_AT_HERE.md`**](YOUR_AGENTS_README_START_AT_HERE.md)，内含完整的硬件前置检测清单、非 5070 Ti 显卡适配方案、源码导览和一线排雷指南。
 
 </div>
+
+> [!IMPORTANT]
+> ### 🙏 特别鸣谢与上游说明
+>
+> **TurboMistral 并非从零自研项目。** 本项目是基于优秀开源项目 **[Basalt](https://github.com/jesdga95/basalt)**（MIT 协议，由 **Jesús Gulfo** 及全体社区贡献者打造）所做的针对性工程优化分支，同时整合了上游 Mistral 5 实验分支（[PR #3023](https://github.com/jesdga95/basalt/pull/3023)）与社区算子贡献（包括 **James Zhao / Noir-Lime** 的融合 MXFP8 Squared-ReLU 预填充算子与 Top-K 缓冲复用等工作），以及 Basalt 所依托的一系列底层开源项目（[Strata](https://github.com/Niko1221/Strata)、[Infernix](https://github.com/Wallawalla47/Infernix)、[NInfer](https://github.com/Neroued/ninfer)、[ggml / llama.cpp](https://github.com/ggml-org/llama.cpp)）。
+>
+> **上游 Basalt 提供的核心基础：** 完整的 Blackwell CUDA/PTX 推理引擎本体、`.basalt` 权重封装格式、显存/内存分级 MoE 调度框架、Mistral 5 基础算子与双协议服务端架构。
+>
+> **TurboMistral 在此之上所做的具体实现优化：** 面向单张 16GB 消费级显卡极限压榨 Mistral 5 Nano 95B MXFP4，实现了 **4 × 256K（1M）弹性 VMM KV 池与热点专家动态借还**、**二分分块宽度搜索 + 自适应双/单缓冲 `PromptPath` 暂存降级**、**跨槽位共享 `SoloScratch` 与 FP8 MTP 缓存压缩**、**仅占 0.07 GiB 内存的 30 层 ViT 按需流式多模态视觉**，以及 **Prefill 分块进度看门狗、内联视觉自动识别、模型上下文完整元数据与标准 Anthropic 错误格式加固**。
+>
+> 衷心感谢 Basalt 作者与社区贡献者的杰出工作，也欢迎大家去支持并 Star 上游仓库 **[jesdga95/basalt](https://github.com/jesdga95/basalt)**！
 
 ---
 

@@ -14,11 +14,12 @@
 
 <br/>
 
+[![Based on Basalt](https://img.shields.io/badge/Built%20on-Basalt%20(MIT)-F59E0B.svg)](https://github.com/jesdga95/basalt)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![CUDA 13+](https://img.shields.io/badge/CUDA-13.0%2B-76B900.svg?logo=nvidia&logoColor=white)](CMakeLists.txt)
 [![Architecture](https://img.shields.io/badge/GPU-Blackwell%20sm__120%20%2F%20sm__121-111827.svg)](cmake/target_arch.cmake)
 [![Active Context](https://img.shields.io/badge/Active%20Context-4%20%C3%97%20256K%20%3D%201M-0EA5E9.svg)](#architecture--key-innovations)
-[![Multimodal](https://img.shields.io/badge/Vision-On--Demand%20Streaming-8B5CF6.svg)](#zero-overhead-streaming-multimodal-vision)
+[![Multimodal](https://img.shields.io/badge/Vision-On--Demand%20Streaming-8B5CF6.svg)](#4-zero-overhead-streaming-multimodal-vision)
 [![API](https://img.shields.io/badge/API-OpenAI%20%7C%20Anthropic%20%7C%20Responses-10B981.svg)](#api-usage-examples)
 
 <br/>
@@ -28,6 +29,17 @@
 🤖 **Deploying with an AI Agent?** Point your agent straight to [**`YOUR_AGENTS_README_START_AT_HERE.md`**](YOUR_AGENTS_README_START_AT_HERE.md) for preflight hardware probes, non-5070 Ti adaptation playbooks, and battle-tested pitfall avoidance.
 
 </div>
+
+> [!IMPORTANT]
+> ### 🙏 Acknowledgments & Upstream Notice
+>
+> **TurboMistral is NOT built from scratch.** It is a specialized optimization fork built on top of **[Basalt](https://github.com/jesdga95/basalt)** (MIT License, created by **Jesús Gulfo** and contributors), incorporating upstream Mistral 5 draft support ([PR #3023](https://github.com/jesdga95/basalt/pull/3023)) and community kernel work (including fused MXFP8 squared-ReLU prefill kernels & top-k scratch reuse by **James Zhao / Noir-Lime**), as well as the open-source foundations Basalt builds upon ([Strata](https://github.com/Niko1221/Strata), [Infernix](https://github.com/Wallawalla47/Infernix), [NInfer](https://github.com/Neroued/ninfer), and [ggml / llama.cpp](https://github.com/ggml-org/llama.cpp)).
+>
+> **What upstream Basalt provides:** the entire core Blackwell CUDA/PTX inference runtime, `.basalt` pack format, tiered GPU/RAM MoE architecture, base Mistral 5 kernels, and dual-protocol server framework.
+>
+> **What TurboMistral specifically optimizes on top:** pushing Mistral 5 Nano 95B MXFP4 to **4 × 256K (1M) simultaneous active context + multimodal vision on a single 16GB GPU** via elastic VMM `PooledKv` & lend/reclaim wiring, binary-search prompt chunk sizing + adaptive 2-buf/1-buf `PromptPath` staging, shared `SoloScratch` + FP8 MTP KV compression, zero-overhead on-demand 30-layer streaming vision, prompt-chunk progress watchdog, inline vision detection, and complete OpenAI/Anthropic context & error-envelope compliance.
+>
+> Full credit belongs to the Basalt authors and open-source community. Please star and support **[jesdga95/basalt](https://github.com/jesdga95/basalt)**!
 
 ---
 
